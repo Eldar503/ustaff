@@ -1,0 +1,300 @@
+#demo {
+  --dm-orange: #ff5a14;
+  --dm-ink: #191815;
+  --dm-muted: #696762;
+  --dm-fill: #f3f2f0;
+  --dm-rule: #eae8e4;
+  --dm-pad: clamp(16px, 5.2vw, 24px);
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 32px;
+  width: min(460px, calc(100% - 32px));
+  height: min(776px, calc(100vh - 48px));
+  height: min(776px, calc(100dvh - 48px));
+  max-width: none;
+  max-height: none;
+  background: white;
+  color: var(--dm-ink);
+  color-scheme: light;
+  overflow: hidden;
+  overscroll-behavior: contain;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.3;
+  text-align: left;
+  box-shadow: 0 30px 100px #130a0545;
+}
+
+#demo::backdrop {
+  background: rgb(20 14 10 / 54%);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+
+#demo *, #demo { box-sizing: border-box }
+#demo :is(h2, ul, li, p) { margin: 0; padding: 0; list-style: none }
+#demo :is(button, select) {
+  appearance: none;
+  font: inherit;
+  letter-spacing: inherit;
+  color: inherit;
+  background: transparent;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  box-shadow: none;
+  text-align: center;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+#demo button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 44px;
+  border-radius: 999px;
+  text-transform: none;
+  transition: transform .16s ease, background .16s ease, color .16s ease;
+}
+#demo button:active:not(:disabled) { transform: scale(.96) }
+#demo :is(button, select):focus-visible { outline: 3px solid #ab3706; outline-offset: 1px }
+#demo :is(button, select):disabled { cursor: default; opacity: 1 }
+#demo svg { display: block; flex-shrink: 0; pointer-events: none }
+#demo strong { font-weight: 680 }
+#demo small {
+  display: block;
+  margin: 0;
+  color: var(--dm-muted);
+  font-size: 13px;
+  line-height: 1.4;
+  font-weight: 400;
+  letter-spacing: -.008em;
+}
+#demo .dm-shell { display: flex; flex-direction: column; height: 100% }
+#demo .dm-top {
+  display: flex;
+  align-items: center;
+  flex: none;
+  padding: max(18px, env(safe-area-inset-top)) var(--dm-pad) 12px;
+  gap: 10px;
+}
+#demo .dm-top h2 {
+  color: inherit;
+  outline: none;
+  font: inherit;
+  font-weight: 740;
+  font-size: 32px;
+  letter-spacing: -.054em;
+  line-height: 1.15;
+}
+#demo .dm-badge {
+  color: #aa3606;
+  background: #ffede2;
+  padding: 5px 10px;
+  font-size: 13px;
+  font-weight: 600;
+  border-radius: 20px;
+}
+#demo .dm-round { width: 44px; flex-shrink: 0; background: var(--dm-fill) }
+#demo .dm-round:last-child { margin-left: auto }
+#demo .dm-content {
+  padding: 4px var(--dm-pad) 22px;
+  min-height: 0;
+  flex: 1;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #dcdad8 transparent;
+}
+
+/* Where to serve the order */
+#demo .dm-segment {
+  display: flex;
+  gap: 3px;
+  padding: 3px;
+  background: var(--dm-fill);
+  border-radius: 26px;
+}
+#demo .dm-segment button { flex: 1; color: var(--dm-muted); font-size: 15px; font-weight: 600 }
+#demo .dm-segment button[aria-pressed=true] {
+  background: white;
+  box-shadow: 0 1px 4px #0000001c;
+  color: var(--dm-ink);
+}
+#demo .dm-time {
+  display: flex;
+  position: relative;
+  align-items: center;
+  gap: 9px;
+  font-size: 15px;
+  cursor: pointer;
+  padding: 10px 0 6px;
+  margin: 0;
+}
+#demo .dm-time small { font-size: 12px }
+#demo .dm-time select { margin-left: auto; padding-right: 20px; min-height: 44px; font-size: 16px }
+#demo .dm-time svg:last-child { position: absolute; right: 0; width: 18px }
+#demo .dm-categories {
+  display: flex;
+  gap: 3px;
+  margin: 14px 0 16px;
+  background: white;
+}
+#demo .dm-categories button {
+  flex-grow: 1;
+  font-size: 14px;
+  font-weight: 560;
+  background: var(--dm-fill);
+}
+#demo .dm-categories button[aria-pressed=true] { background: var(--dm-ink); color: white }
+
+/* The six photographs share one local 3 × 2 image. */
+#demo .dm-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px 14px;
+}
+#demo .dm-grid li { position: relative; display: flex; flex-direction: column; min-width: 0 }
+#demo .dm-photo {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  background: var(--dm-fill) url("media/dishes.jpg") 0 0 / 300% 200% no-repeat;
+  border-radius: 19px;
+}
+#demo .dm-grid strong { margin: 11px 0 2px; letter-spacing: -.03em; font-size: 17px; line-height: 1.15 }
+#demo .dm-grid small { margin-bottom: 6px }
+#demo .dm-price { margin-top: auto; font-weight: 650 }
+#demo .dm-steps {
+  display: inline-flex;
+  align-items: center;
+  background: var(--dm-orange);
+  border-radius: 24px;
+  color: var(--dm-ink);
+  letter-spacing: 0;
+  font-size: 15px;
+  font-weight: 680;
+  font-variant-numeric: tabular-nums;
+}
+#demo .dm-grid .dm-steps {
+  position: absolute;
+  top: 0;
+  margin-top: 100%;
+  right: 8px;
+  transform: translateY(calc(-100% - 8px));
+  box-shadow: 0 2px 10px #30150529;
+}
+#demo .dm-steps button { width: 44px }
+#demo .dm-steps svg { width: 23px; height: 23px; stroke-width: 2.1px }
+
+/* Cart and fee breakdown */
+#demo .dm-list { margin: 12px 0 0 }
+#demo .dm-list li {
+  display: flex;
+  gap: 12px;
+  padding: 12px 0;
+  align-items: center;
+  border-bottom: 1px solid var(--dm-rule);
+  font-weight: 620;
+}
+#demo .dm-list .dm-photo { width: 62px; flex-shrink: 0; border-radius: 13px }
+#demo .dm-list small { margin-top: 2px }
+#demo .dm-list .dm-steps { margin-left: auto; background: var(--dm-fill) }
+#demo .dm-summary { margin: 20px 0 24px }
+#demo .dm-pair {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 15px;
+  font-weight: 440;
+  font-variant-numeric: tabular-nums;
+}
+#demo .dm-pair > :last-child { white-space: nowrap }
+#demo .dm-pair + .dm-pair { margin-top: 10px }
+#demo .dm-pair strong { font-size: 18px; letter-spacing: -.035em }
+#demo .dm-summary strong { font-size: 23px }
+#demo .dm-options { margin-bottom: 10px; font-size: 15px; font-weight: 620 }
+#demo .dm-footer {
+  flex: none;
+  border-top: 1px solid var(--dm-rule);
+  padding: 15px var(--dm-pad) max(17px, env(safe-area-inset-bottom));
+  background: white;
+  text-align: center;
+}
+#demo .dm-action {
+  padding: 12px 22px;
+  width: 100%;
+  min-height: 56px;
+  color: #16130f;
+  background: var(--dm-orange);
+  font-weight: 660;
+}
+#demo .dm-action span { display: inline-flex; align-items: center; gap: 8px }
+#demo .dm-action span:first-child { text-align: left }
+#demo .dm-action span:last-child { margin-left: auto; white-space: nowrap }
+#demo .dm-action:disabled { background: var(--dm-fill); color: var(--dm-muted) }
+#demo .dm-footer small { margin: 10px 0 0 }
+
+/* Cash register preview */
+#demo .dm-success { text-align: center; padding: 20px 0 26px }
+#demo .dm-success strong { display: block; font-size: 26px; line-height: 1.15; letter-spacing: -.05em }
+#demo .dm-success p { margin: 10px auto 0; max-width: 30ch; font-size: 15px; color: var(--dm-muted); font-weight: 420 }
+#demo .dm-done {
+  display: grid;
+  place-items: center;
+  width: 66px;
+  height: 66px;
+  margin: 0 auto 16px;
+  border-radius: 100%;
+  color: var(--dm-ink);
+  background: var(--dm-orange);
+}
+#demo .dm-done svg { width: 34px; height: 34px; stroke-width: 2.2 }
+#demo .dm-ticket { background: var(--dm-fill); padding: var(--dm-pad); border-radius: 22px }
+#demo .dm-ticket small:first-child { margin-bottom: 6px }
+#demo .dm-ticket small:last-child { margin-top: 16px }
+#demo .dm-ticket ul { padding: 16px 0; margin: 16px 0; border-block: 1px dashed #cdc8c1 }
+
+@media (hover: hover) {
+  #demo :is(.dm-round, .dm-steps button, .dm-categories button[aria-pressed=false]):hover { background: #00000015 }
+  #demo .dm-segment button:hover { color: var(--dm-ink) }
+  #demo .dm-action:hover:not(:disabled) { background: #ff722f; transform: translateY(-1px) }
+}
+@media (prefers-reduced-motion: no-preference) {
+  #demo[open] { animation: dm-in .24s cubic-bezier(.17,.86,.37,1) }
+  @keyframes dm-in { from { opacity: 0; transform: scale(.97) translateY(9px) } }
+}
+@media (max-width: 510px) {
+  #demo { height: 100vh; height: 100dvh; width: 100%; border-radius: 0 }
+}
+@media (max-width: 375px) {
+  #demo .dm-grid { column-gap: 10px }
+  #demo .dm-grid strong { font-size: 16px }
+  #demo .dm-segment button, #demo .dm-pair, #demo .dm-list li { font-size: 14px }
+  #demo .dm-categories button { font-size: 13px }
+  #demo .dm-list li { gap: 8px }
+  #demo .dm-list .dm-photo { width: 42px }
+  #demo .dm-ticket { padding: 14px }
+  #demo .dm-action { font-size: 15px; padding-inline: 16px }
+  #demo .dm-time { gap: 6px }
+  #demo .dm-time svg:first-child { display: none }
+}
+@media (max-height: 600px) {
+  #demo { height: 100dvh; border-radius: 0 }
+  #demo .dm-top, #demo .dm-footer { padding-block: 6px }
+  #demo .dm-top h2 { font-size: 24px }
+  #demo .dm-footer small { margin-top: 5px }
+  #demo .dm-action { min-height: 44px }
+}
+@media (prefers-reduced-motion: reduce) {
+  #demo button { transition: none }
+  #demo button:active:not(:disabled) { transform: none }
+}
