@@ -202,11 +202,21 @@ footer#about {--ground-bg:#fff;--ground-ink:#181714;--ground-surface:#fff;--ink:
 #about .founder {flex:1;align-content:center;padding:0;min-height:0}
 .bio h2 {font-size:clamp(42px,4.3vw,80px)}
 .bio p {max-width:46ch}
-.bio button {margin-top:32px}
-.portrait {width:min(85%,54svh);height:min(62svh,660px);min-height:400px;justify-self:center;overflow:hidden;border-radius:30px}
-.portrait img {object-position:center 30%}
-#about .closing__links {margin:0;padding:24px 0 0;border-top:1px solid #e6e2dc;display:flex;align-items:center;gap:32px;font-size:16px}
-.closing__links span {margin-right:auto;color:#68645e}
+.bio-actions,.profiles,.projects {display:flex;align-items:center;flex-wrap:wrap}
+.bio-actions {margin-top:32px;gap:12px 28px}
+.profiles,.projects {gap:0 22px}
+.profiles a,.projects a,.back,.contact-link {display:inline-flex;align-items:center;gap:6px;min-height:44px;font-weight:500;transition:color .18s}
+.profiles a {gap:8px;font-size:16px}
+.profiles .ic {width:21px;height:21px}
+@media (hover:hover) {
+  :is(.profiles,.projects) a:hover,.back:hover,.contact-link:hover {color:#bc4107}
+}
+.portrait {width:min(94%,max(388px,49svh),520px);aspect-ratio:4/5;justify-self:center;overflow:hidden;border-radius:30px;background:#1f2931}
+.portrait img {object-position:center 25%}
+.portrait img,.avatar img {filter:url(#night-light)}
+#about .closing__links {margin:0;padding:24px 0 0;border-top:1px solid #e6e2dc;display:flex;align-items:center;gap:clamp(20px,2vw,36px);font-size:16px}
+.closing__links .city,#projects-title {color:#68645e}
+.projects {margin-inline:auto}
 .back .ic {transform:rotate(180deg)}
 
 /* Partner contact */
@@ -215,13 +225,15 @@ footer#about {--ground-bg:#fff;--ground-ink:#181714;--ground-surface:#fff;--ink:
 #contact .x,#contact .copy {border:0;border-radius:50%;background:#f3f2f0;width:44px;height:44px;display:grid;place-items:center;color:#272623}
 #contact .x {position:absolute;right:18px;top:18px}
 #contact .x:hover,#contact .copy:hover {background:#e5e3df}
-#contact img {border-radius:50%;object-fit:cover;object-position:50% 25%;margin:2px 0 18px;border:1px solid #efeee9}
+.avatar {position:relative;overflow:hidden;width:76px;height:76px;border-radius:50%;margin:2px 0 18px}
+.avatar img {position:absolute;top:50%;left:50%;width:350%;max-width:none;height:auto;transform:translate(-53%,-53.25%)}
 #contact h2 {font-size:34px;margin-bottom:16px}
 #contact p {line-height:1.48;color:#585551}
 .handle {display:flex;align-items:center;gap:16px;margin:20px 0 0;font-size:21px;font-weight:520;letter-spacing:-.025em}
 .handle span {user-select:all}
 #contact .feedback {font-size:13px;min-height:28px}
 #contact .dark-btn {width:100%}
+.contact-link {display:flex;justify-content:center;margin:10px 0 -8px;font-size:16px}
 @media(max-width:1240px) {
   :root {--gut:5.2vw;--nav:76px}
   .nav .nav__bar {gap:14px}
@@ -254,7 +266,9 @@ footer#about {--ground-bg:#fff;--ground-ink:#181714;--ground-surface:#fff;--ink:
   .compare-row.head>* {flex-wrap:wrap;gap:6px}
   .compare-row.head small {margin:0}
   .safety {min-height:0}
-  .portrait {width:100%;min-height:0;height:auto;aspect-ratio:3/4}
+  .portrait {width:100%;aspect-ratio:3/4}
+  .closing__links .city {display:none}
+  .bio-actions {margin-top:24px;gap:8px 22px}
 }
 @media(max-width:959px) {
   main > section.hero {--visual:51svh;--min-text:392px;height:max(100svh,calc(var(--min-text) + var(--visual)));min-height:0;display:block}
@@ -287,7 +301,9 @@ footer#about {--ground-bg:#fff;--ground-ink:#181714;--ground-surface:#fff;--ink:
   .cases p {max-width:64ch}
   .bio h2 {font-size:40px}
   .shield {width:44px;height:44px;margin-bottom:16px}
-  #about .closing__links {gap:20px}
+  #about .closing__links {gap:16px;font-size:15px}
+  .projects {display:grid;grid-template-columns:max-content max-content;column-gap:16px}
+  #projects-title {grid-column:1/-1;font-size:14px}
   .founder {grid-template-columns:1.22fr 1fr}
 }
 @media (min-width:640px) and (max-width:959px) and (max-height:895px) {
@@ -356,12 +372,14 @@ footer#about {--ground-bg:#fff;--ground-ink:#181714;--ground-surface:#fff;--ink:
   .cases summary::after {width:17px;height:17px}
   .cases p {padding:0 0 18px}
   .shield {width:38px;height:38px}
-  .founder {grid-template-columns:1fr;gap:24px}
+  .founder {grid-template-columns:1fr;gap:0}
+  .founder .bio {display:contents}
   .bio h2 {font-size:var(--t-h2)}
-  .portrait {height:clamp(240px,34svh,360px);width:100%;aspect-ratio:auto}
-  .portrait img {object-fit:contain}
-  #about .closing__links {gap:4px 12px;justify-content:space-between;flex-wrap:wrap;font-size:14px;padding-top:14px}
-  #about .closing__links span {display:none}
+  .portrait {grid-row:2;margin:22px 0 6px;width:min(100%,430px);aspect-ratio:4/5;border-radius:22px}
+  #about .closing__links {gap:12px;justify-content:space-between;flex-wrap:wrap;font-size:15px;padding-top:24px}
+  .projects {display:flex;order:-1;flex:0 0 100%;gap:0 18px;padding-bottom:10px;border-bottom:1px solid #e6e2dc}
+  #projects-title {flex-basis:100%}
+  .projects a {gap:3px}
   #about .wrap {gap:28px}
   .closing__links .nav__logo {font-size:21px}
   .closing__links .nav__logo svg {width:22px;height:22px}
@@ -423,7 +441,6 @@ h1,h2,h3,summary,.hero__lead {hyphens:none}
   .hero .btn-row .btn {gap:7px;padding:0 16px;font-size:15px}
 }
 
-#contact img {width:72px;height:72px}
 #terms .mo-gt__type {--mo-tint:rgba(255,90,5,.48)}
 .amount-row input {min-height:44px}
 :is(button,a,summary,input):focus-visible {scroll-margin-block:calc(var(--nav) + 24px)}
@@ -434,8 +451,6 @@ h1,h2,h3,summary,.hero__lead {hyphens:none}
  .step-body {padding-left:0;max-width:49ch}
  .tour-copy h2 {margin-bottom:clamp(28px,5.6svh,64px)}
  .step button {padding-block:clamp(16px,2.65svh,30px)}
- .portrait {width:100%;justify-self:stretch}
- .portrait img {object-fit:contain}
 }
 @media (min-width:960px) and (max-height:820px) {
  .tour-copy h2 {font-size:clamp(40px,3.8vw,58px);margin-bottom:24px}
@@ -450,7 +465,6 @@ h1,h2,h3,summary,.hero__lead {hyphens:none}
 #top:focus, .section[tabindex="-1"]:focus, #about[tabindex="-1"]:focus {outline:none}
 .btn.dark-btn {--action:#ff6019;--action-ink:#18100b;--bg:#ffb078}
 @media(min-width:960px) {
-  .bio,.portrait {align-self:start}
   .safety-copy {position:relative;padding-top:0}
   .safety {align-items:start}
   .safety .shield {position:absolute;top:-72px;margin:0}
