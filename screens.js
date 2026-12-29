@@ -1,24 +1,25 @@
 (() => {
   'use strict';
-  const all = selector => [...document.querySelectorAll(selector)];
-  const $ = selector => document.querySelector(selector);
+  const app = document.querySelector('#app');
+  const viewer = document.querySelector('#viewer');
+  const all = selector => [app, viewer].flatMap(root => [...root.querySelectorAll(selector)]);
+  const $ = selector => app.querySelector(selector) || viewer.querySelector(selector);
   const topics = all('[data-group]');
   const groups = all('.frames');
   const slides = all('[data-slide]');
-  const viewer = $('#viewer');
   const zoom = $('.zoom');
   const mobile = matchMedia('(max-width:699px)');
   const select = $('.selector select');
-  const initialGroup = groups.findIndex(el => '#' + el.id === location.hash);
+  const requested = new URLSearchParams(location.search).get('view');
+  const initialGroup = groups.findIndex(el => el.id === requested);
   let pos = 0;
   let restore;
   let gesture;
   let suppressTap = false;
 
-  function present(index, updateURL = true) {
+  function present(index) {
     const next = (index + slides.length) % slides.length;
     const chapter = Math.floor(next / 3);
-    const show = groups[chapter];
     pos = next;
     topics.forEach((label, i) => {
       const on = chapter === i;
@@ -30,9 +31,6 @@
     $('#summary').textContent = topics[chapter].closest('.topic').querySelector('p').textContent;
     slides.forEach((button, i) => button.toggleAttribute('data-first', pos === i));
     all('.position').forEach(text => {text.textContent = (pos + 1) + ' из ' + slides.length;});
-    if (updateURL && location.protocol !== 'about:' && location.hash !== '#' + show.id) {
-      history.replaceState(null, '', '#' + show.id);
-    }
     if (viewer.open) {
       zoom.classList.remove('detail');
       const img = slides[pos].querySelector('img').cloneNode();
@@ -79,7 +77,8 @@
     focus?.focus({preventScroll:true});
   });
   document.addEventListener('keydown', event => {
-    if ($('#demo').open || event.ctrlKey || event.metaKey || event.altKey || event.target === select) return;
+    if (!viewer.open && !app.contains(event.target)) return;
+    if (event.ctrlKey || event.metaKey || event.altKey || event.target === select) return;
     if (!['ArrowLeft','ArrowRight'].includes(event.key)) return;
     event.preventDefault();
     const dir = event.key === 'ArrowLeft' ? -1 : 1;
@@ -108,6 +107,5 @@
     }, {passive:true});
     surface.addEventListener('touchcancel', () => {gesture = null;}, {passive:true});
   }
-  $('.try').addEventListener('click', () => window.openDemo('table'));
-  present(Math.max(0, initialGroup) * 3, false);
+  present(Math.max(0, initialGroup) * 3);
 })();
