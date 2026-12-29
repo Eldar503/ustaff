@@ -5,7 +5,7 @@
   const nav = $('.nav');
   const toggle = $('.nav__toggle');
   const contact = $('#contact');
-  const links = $$('.nav__link').map(link => [link, $(link.hash)]);
+  const links = $$('.nav__link[href^="#"]').map(link => [link, $(link.hash)]);
 
   function setMenu(open) {
     nav.classList.toggle('is-open', open);

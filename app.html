@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="ru" data-type="software" data-buttons="pill" data-radius="soft">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>О приложении Ustaff — меню, заказ и оплата для гостей</title>
+<meta name="description" content="Посмотрите 15 экранов прототипа Ustaff. Поиск кафе в Бишкеке, QR-меню, выбор добавок, оплата и история заказов.">
+<meta name="site-kind" content="software">
+<meta name="page-type" content="software">
+<meta name="theme-color" content="#f7f7f8">
+<link rel="canonical" href="https://eldar503.github.io/ustaff/app.html">
+<meta property="og:title" content="Ustaff — приложение для гостей">
+<meta property="og:description" content="От карты Бишкека до готового заказа. Посмотрите, как гость выберет блюда и оплатит заказ.">
+<meta property="og:url" content="https://eldar503.github.io/ustaff/app.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ru_KG">
+<meta property="og:image" content="https://eldar503.github.io/ustaff/media/guest-preview.jpg">
+<meta property="og:image:alt" content="Карта Бишкека, капучино и оплата в прототипе Ustaff">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="stylesheet" href="demo.css">
+<link rel="stylesheet" href="screens.css">
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true" width="0" height="0">
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16M13 5l7 7-7 7"/></symbol>
+  <symbol id="expand" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-6 6M4 14v6h6M4 20l6-6"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+  <symbol id="chevron" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></symbol>
+</svg>
+<header class="nav">
+  <a href="#gallery" class="skip-link">К экранам приложения</a>
+  <div class="topbar wrap">
+  <a class="brand" href="index.html" aria-label="Ustaff, на главную">
+    <svg viewBox="0 0 36 36" aria-hidden="true"><path d="M4 14q2.6 4 0 8M11 10.5q5 7.5 0 15M18 7q7.2 11 0 22M25 3.5q9.6 14.5 0 29"/></svg>Ustaff
+  </a>
+  <nav aria-label="Разделы сайта">
+    <a href="index.html" class="main-link"><svg class="ic prev" aria-hidden="true"><use href="#arrow"/></svg><span>Для ресторанов</span></a>
+    <button class="try" type="button" aria-haspopup="dialog">Демо заказа<svg class="ic" aria-hidden="true"><use href="#arrow"/></svg></button>
+  </nav>
+  </div>
+</header>
+<main id="gallery" tabindex="-1">
+  <section class="hero gallery-stage" aria-labelledby="app-title" data-enter>
+   <div class="wrap">
+   <div class="showcase hero-text">
+    <div class="overview">
+      <h1 id="app-title">Приложение<br> Ustaff<span>.</span></h1>
+      <div class="topics" aria-label="Возможности приложения" role="group">
+        <div class="topic">
+          <button type="button" aria-expanded="true" aria-controls="text-overview overview" data-group="0"><span class="serial">01</span>От выбора до оплаты<svg class="ic" aria-hidden="true"><use href="#arrow"/></svg></button>
+          <p id="text-overview">Гость выбирает кафе и напиток. Ещё до оплаты видны цена и сбор 1,5%.</p>
+        </div>
+        <div class="topic">
+          <button type="button" aria-expanded="false" aria-controls="text-visit visit" data-group="1"><span class="serial">02</span>В кафе<svg class="ic" aria-hidden="true"><use href="#arrow"/></svg></button>
+          <p id="text-visit" hidden>На карте можно найти кафе поблизости. За столиком достаточно отсканировать стикер, чтобы открыть меню с номером стола.</p>
+        </div>
+        <div class="topic">
+          <button type="button" aria-expanded="false" aria-controls="text-taste taste" data-group="2"><span class="serial">03</span>Блюда и добавки<svg class="ic" aria-hidden="true"><use href="#arrow"/></svg></button>
+          <p id="text-taste" hidden>Гость проверяет состав и вес порции, выбирает добавки и может оставить комментарий для кухни или бариста.</p>
+        </div>
+        <div class="topic">
+          <button type="button" aria-expanded="false" aria-controls="text-orders orders" data-group="3"><span class="serial">04</span>Мои заказы<svg class="ic" aria-hidden="true"><use href="#arrow"/></svg></button>
+          <p id="text-orders" hidden>Гость видит, когда будет готов заказ. К своему столику можно дозаказать десерт, а в истории — повторить заказ.</p>
+        </div>
+        <div class="topic">
+          <button type="button" aria-expanded="false" aria-controls="text-account account" data-group="4"><span class="serial">05</span>Вход и избранное<svg class="ic" aria-hidden="true"><use href="#arrow"/></svg></button>
+          <p id="text-account" hidden>Заказать можно без регистрации. В профиле гость сохраняет любимые блюда и заведения.</p>
+        </div>
+      </div>
+      <div class="chooser">
+        <div class="selector">
+          <select aria-label="Выберите раздел приложения">
+            <option value="0">01　От выбора до оплаты</option>
+            <option value="1">02　В кафе</option>
+            <option value="2">03　Блюда и добавки</option>
+            <option value="3">04　Мои заказы</option>
+            <option value="4">05　Вход и избранное</option>
+          </select>
+          <svg aria-hidden="true" class="ic"><use href="#chevron"/></svg>
+        </div>
+        <p id="summary">Гость выбирает кафе и напиток. Ещё до оплаты видны цена и сбор 1,5%.</p>
+      </div>
+    </div>
+    <div class="display">
+      <div class="frames" id="overview" role="group" aria-label="От выбора до оплаты">
+        <button type="button" class="screen" aria-haspopup="dialog" aria-label="Увеличить. Главная с картой Бишкека, поиском и текущим заказом" data-slide="0" data-first>
+          <img src="media/screens/home.webp" alt="Главная с картой Бишкека, поиском и текущим заказом" width="834" height="1796" fetchpriority="high" decoding="async" data-source="client">
+          <span class="more"><svg class="ic" aria-hidden="true"><use href="#expand"/></svg></span>
+        </button>
+        <button type="button" class="screen" aria-haspopup="dialog" aria-label="Увеличить. Капучино. Выбор объёма и молока, калорийность и БЖУ" data-slide="1">
+          <img src="media/screens/coffee.webp" alt="Капучино. Выбор объёма и молока, калорийность и БЖУ" width="834" height="1796" loading="lazy" decoding="async" data-source="client">
+          <span class="more"><svg class="ic" aria-hidden="true"><use href="#expand"/></svg></span>
+        </button>
+        <button type="button" class="screen" aria-haspopup="dialog" aria-label="Увеличить. Самовывоз и выбор способа оплаты в демо" data-slide="2">
+          <img src="media/screens/pay.webp" alt="Самовывоз и выбор способа оплаты в демо" width="834" height="1796" loading="lazy" decoding="async" data-source="client">
+          <span class="more"><svg class="ic" aria-hidden="true"><use href="#expand"/></svg></span>
+        </button>
+      </div>
+      <div class="frames" id="visit" role="group" aria-label="В кафе" hidden>
+        <button type="button" class="screen" aria-haspopup="dialog" aria-label="Увеличить. Карта заведений и время приготовления" data-slide="3" data-first>
+          <img src="media/screens/map.webp" alt="Карта заведений и время приготовления" width="834" height="1796" loading="lazy" decoding="async" data-source="client">
+          <span class="more"><svg class="ic" aria-hidden="true"><use href="#expand"/></svg></span>
+        </button>
+        <button type="button" class="screen" aria-haspopup="dialog" aria-label="Увеличить. Сканирование QR-кода на стикере стола 07" data-slide="4">
+          <img src="media/screens/scan.webp" alt="Сканирование QR-кода на стикере стола 07" width="834" height="1796" loading="lazy" decoding="async" data-source="client">
+          <span class="more"><svg class="ic" aria-hidden="true"><use href="#expand"/></svg></span>
+        </button>
+        <button type="button" class="screen" aria-haspopup="dialog" aria-label="Увеличить. Меню Bistro для стола 07 с ценами в сомах" data-slide="5">
+          <img src="media/screens/menu.webp" alt="Меню Bistro для стола 07 с ценами в сомах" width="834" height="1796" loading="lazy" decoding="async" data-source="client">
+          <span class="more"><svg class="ic" aria-hidden="true"><use href="#expand"/></svg></span>
+        </button>
+      </div>
+      <div class="frames" id="taste" role="group" aria-label="Блюда и добавки" hidden>
+        <button type="button" class="screen" aria-haspopup="dialog" aria-label="Увеличить. Паста с томатами. Вес, состав, аллергены и пищевая ценность" data-slide="6" data-first>
+          <img src="media/screens/dish.webp" alt="Паста с томатами. Вес, состав, аллергены и пищевая ценность" width="834" height="1796" loading="lazy" decoding="async" data-source="client">
+          <span class="more"><svg class="ic" aria-hidden="true"><use href="#expand"/></svg></span>
+        </button>
+        <button type="button" class="screen" aria-haspopup="dialog" aria-label="Увеличить. Количество молока, сахар, корица, крепость и комментарий бариста" data-slide="7">
+          <img src="media/screens/custom.webp" alt="Количество молока, сахар, корица, крепость и комментарий бариста" width="834" height="1796" loading="lazy" decoding="async" data-source="client">
+          <span class="more"><svg class="ic" aria-hidden="true"><use href="#expand"/></svg></span>
+        </button>
+        <button type="button" class="screen" aria-haspopup="dialog" aria-label="Увеличить. Чек с добавками, пожеланиями и сервисным сбором" data-slide="8">
+          <img src="media/screens/receipt.webp" alt="Чек с добавками, пожеланиями и сервисным сбором" width="834" height="1796" loading="lazy" decoding="async" data-source="client">
+          <span class="more"><svg class="ic" aria-hidden="true"><use href="#expand"/></svg></span>
+        </button>
+      </div>
+      <div class="frames" id="orders" role="group" aria-label="Мои заказы" hidden>
+        <button type="button" class="screen" aria-haspopup="dialog" aria-label="Увеличить. Текущий заказ и время ожидания" data-slide="9" data-first>
+          <img src="media/screens/orders.webp" alt="Текущий заказ и время ожидания" width="834" height="1796" loading="lazy" decoding="async" data-source="client">
+          <span class="more"><svg class="ic" aria-hidden="true"><use href="#expand"/></svg></span>
+        </button>
+        <button type="button" class="screen" aria-haspopup="dialog" aria-label="Увеличить. Заказ готов к подаче. Состав и итог чека" data-slide="10">
+          <img src="media/screens/ready.webp" alt="Заказ готов к подаче. Состав и итог чека" width="834" height="1796" loading="lazy" decoding="async" data-source="client">
+          <span class="more"><svg class="ic" aria-hidden="true"><use href="#expand"/></svg></span>
+        </button>
+        <button type="button" class="screen" aria-haspopup="dialog" aria-label="Увеличить. История заказов с ценами и кнопкой повтора" data-slide="11">
+          <img src="media/screens/history.webp" alt="История заказов с ценами и кнопкой повтора" width="834" height="1796" loading="lazy" decoding="async" data-source="client">
+          <span class="more"><svg class="ic" aria-hidden="true"><use href="#expand"/></svg></span>
+        </button>
+      </div>
+      <div class="frames" id="account" role="group" aria-label="Вход и избранное" hidden>
+        <button type="button" class="screen" aria-haspopup="dialog" aria-label="Увеличить. Вход по номеру телефона или продолжение без регистрации" data-slide="12" data-first>
+          <img src="media/screens/login.webp" alt="Вход по номеру телефона или продолжение без регистрации" width="834" height="1796" loading="lazy" decoding="async" data-source="client">
+          <span class="more"><svg class="ic" aria-hidden="true"><use href="#expand"/></svg></span>
+        </button>
+        <button type="button" class="screen" aria-haspopup="dialog" aria-label="Увеличить. Подтверждение номера тестовым кодом" data-slide="13">
+          <img src="media/screens/code.webp" alt="Подтверждение номера тестовым кодом" width="834" height="1796" loading="lazy" decoding="async" data-source="client">
+          <span class="more"><svg class="ic" aria-hidden="true"><use href="#expand"/></svg></span>
+        </button>
+        <button type="button" class="screen" aria-haspopup="dialog" aria-label="Увеличить. Любимые кафе, блюда и напитки" data-slide="14">
+          <img src="media/screens/saved.webp" alt="Любимые кафе, блюда и напитки" width="834" height="1796" loading="lazy" decoding="async" data-source="client">
+          <span class="more"><svg class="ic" aria-hidden="true"><use href="#expand"/></svg></span>
+        </button>
+      </div>
+      <div class="pager" aria-label="Сменить экран" role="group">
+        <button class="circle" type="button" aria-label="Предыдущий экран" data-turn="-1"><svg aria-hidden="true" class="ic prev"><use href="#arrow"/></svg></button>
+        <span class="position" aria-live="polite">1 из 15</span>
+        <button class="circle" type="button" aria-label="Следующий экран" data-turn="1"><svg aria-hidden="true" class="ic"><use href="#arrow"/></svg></button>
+      </div>
+    </div>
+  </div>
+   <div class="tools">
+  <span class="disclaimer"><i></i>Прототип. Заказы и платежи тестовые.</span>
+  <button class="btn btn--primary all" type="button" aria-haspopup="dialog"><svg class="ic" aria-hidden="true"><use href="#expand"/></svg>Смотреть 15 экранов</button>
+   </div>
+   </div>
+  </section>
+</main>
+<dialog id="viewer" aria-label="Экраны приложения">
+  <div class="lightbox">
+    <button class="circle leave" type="button" aria-label="Закрыть галерею" autofocus><svg class="ic" aria-hidden="true"><use href="#close"/></svg></button>
+    <div class="zoom"></div>
+    <div class="viewer-bar">
+      <button class="circle" type="button" aria-label="Предыдущий экран" data-turn="-1"><svg class="ic prev" aria-hidden="true"><use href="#arrow"/></svg></button>
+      <span class="position" aria-live="polite"></span>
+      <button class="circle" type="button" aria-label="Следующий экран" data-turn="1"><svg class="ic" aria-hidden="true"><use href="#arrow"/></svg></button>
+    </div>
+  </div>
+</dialog>
+<dialog id="demo"></dialog>
+<script src="demo.js"></script>
+<script src="screens.js"></script>
+</body>
+</html>

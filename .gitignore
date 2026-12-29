@@ -3,6 +3,9 @@
 !/.gitignore
 !/.nojekyll
 !/index.html
+!/app.html
+!/screens.css
+!/screens.js
 !/styles.css
 !/app.js
 !/demo.css
@@ -16,6 +19,9 @@
 !/media/sticker.jpg
 !/media/dishes.jpg
 !/media/eldar.webp
+!/media/screens/
+/media/screens/*
+!/media/screens/*.webp
 !/assets/
 /assets/*
 !/assets/system.css
@@ -35,3 +41,4 @@
 /assets/moments/giant-type-pass/*
 !/assets/moments/giant-type-pass/moment.js
 !/assets/moments/giant-type-pass/moment.css
+!/media/guest-preview.jpg
